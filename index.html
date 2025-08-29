@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>neoved - Календарь мероприятий</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <div class="logo">neoved</div>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="content">
+            <!-- Вкладка Календарь -->
+            <div id="calendar-tab" class="tab-content active">
+                <!-- Блок анонса -->
+                <div class="announcement-section">
+                    <div class="announcement-text">
+                        Тут может быть ваш анонс<br>
+                        Условия во вкладке «Реклама в боте»
+                    </div>
+                </div>
+
+                <!-- Календарь -->
+                <div class="calendar-section">
+                    <div class="calendar-header">
+                        <div class="month-year">
+                            <span class="month">Сентябрь</span>
+                            <span class="year">2025</span>
+                        </div>
+                    </div>
+
+                    <div class="week-days">
+                        <div>П</div><div>В</div><div>С</div><div>Ч</div><div>П</div><div>С</div><div>В</div>
+                    </div>
+
+                    <div class="calendar-grid">
+                        <!-- Пустые дни -->
+                        <div class="calendar-day empty"></div>
+                        <!-- Дни месяца -->
+                        <div class="calendar-day">2</div>
+                        <div class="calendar-day">3</div>
+                        <div class="calendar-day">4</div>
+                        <div class="calendar-day">5</div>
+                        <div class="calendar-day">6</div>
+                        <div class="calendar-day">7</div>
+                        <div class="calendar-day">8</div>
+                        <div class="calendar-day">9</div>
+                        <div class="calendar-day">10</div>
+                        <div class="calendar-day">11</div>
+                        <div class="calendar-day">12</div>
+                        <div class="calendar-day">13</div>
+                        <div class="calendar-day">14</div>
+                        <div class="calendar-day">15</div>
+                        <div class="calendar-day">16</div>
+                        <div class="calendar-day">17</div>
+                        <div class="calendar-day">18</div>
+                        <div class="calendar-day">19</div>
+                        <div class="calendar-day">20</div>
+                        <div class="calendar-day">21</div>
+                        <div class="calendar-day">22</div>
+                        <div class="calendar-day">23</div>
+                        <div class="calendar-day">24</div>
+                        <div class="calendar-day has-events" data-day="25">25</div>
+                        <div class="calendar-day">26</div>
+                        <div class="calendar-day">27</div>
+                        <div class="calendar-day">28</div>
+                        <div class="calendar-day">29</div>
+                        <div class="calendar-day">30</div>
+                    </div>
+                </div>
+
+                <!-- События -->
+                <div class="events-section">
+                    <div class="event-date-header">Сп. 25.09</div>
+                    <div class="event-item">
+                        <div class="event-title">Конференция</div>
+                        <div class="event-subtitle">Международная платежи</div>
+                        <div class="event-details">
+                            <div class="event-time">14:00 - 18:00</div>
+                            <div class="event-location">Москва</div>
+                        </div>
+                        <div class="event-tags">
+                            <span class="tag neoved">NEOVED</span>
+                            <span class="tag online">Онлайн</span>
+                        </div>
+                        <div class="event-description">
+                            Конференция по международным платежам, состоится 25 сентября в Москве, участники из 25 стран и более 20 специалистов, будут представлены доклады мастер-классы и дискуссии
+                        </div>
+                    </div>
+
+                    <div class="event-item">
+                        <div class="event-title">Библию Октября</div>
+                        <div class="event-details">
+                            <div class="event-time">Октябрь от 1.00 до 2.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопки -->
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="switchTab('add-event')">Предложить событие</button>
+                    <button class="btn-primary" onclick="switchTab('advertising')">Реклама в боте</button>
+                </div>
+            </div>
+
+            <!-- Вкладка Добавление события -->
+            <div id="add-event-tab" class="tab-content">
+                <!-- Блок анонса -->
+                <div class="announcement-section">
+                    <div class="announcement-text">
+                        Тут может быть ваш анонс<br>
+                        Условия во вкладке «Реклама в боте»
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <form id="event-form">
+                        <div class="form-group">
+                            <label class="form-label">Название события:</label>
+                            <input type="text" class="form-input" name="event-name" placeholder="Введите название" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Дата:</label>
+                            <input type="date" class="form-input" name="event-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Время:</label>
+                            <input type="time" class="form-input" name="event-time" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Описание:</label>
+                            <textarea class="form-textarea" name="event-description" placeholder="Опишите мероприятие" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Ссылка (если есть):</label>
+                            <input type="url" class="form-input" name="event-link" placeholder="https://...">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Город / онлайн:</label>
+                            <input type="text" class="form-input" name="event-location" placeholder="Москва или онлайн" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Контактное лицо:</label>
+                            <input type="text" class="form-input" name="event-contact" placeholder="Имя и контакты" required>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="button" class="btn-secondary" onclick="switchTab('calendar')">Назад</button>
+                            <button type="submit" class="btn-primary">Отправить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Вкладка Реклама -->
+            <div id="advertising-tab" class="tab-content">
+                <!-- Блок анонса -->
+                <div class="announcement-section">
+                    <div class="announcement-text">
+                        Тут может быть ваш анонс<br>
+                        Условия во вкладке «Реклама в боте»
+                    </div>
+                </div>
+
+                <div class="pricing-section">
+                    <div class="pricing-header">
+                        <div class="pricing-title">Платные пакеты размещения<br>баннера в ФРО календаре:</div>
+                    </div>
+
+                    <div class="tariffs">
+                        <!-- Тариф Старт -->
+                        <div class="tariff-card">
+                            <div class="tariff-header">
+                                <div class="tariff-name">Старт +</div>
+                                <div class="tariff-price">10 000 ₽<span class="tariff-period">/ неделя</span></div>
+                            </div>
+                            <ul class="tariff-features">
+                                <li>Ваш анонс в топе на главной</li>
+                                <li>Видимость 100% при каждом запуске или атм</li>
+                            </ul>
+                        </div>
+
+                        <!-- Тариф Бизнес -->
+                        <div class="tariff-card">
+                            <div class="tariff-header">
+                                <div class="tariff-name">Бизнес +</div>
+                                <div class="tariff-price">18 000 ₽<span class="tariff-period">/ 2 недели</span></div>
+                            </div>
+                            <ul class="tariff-features">
+                                <li>Все на плече «Старт»</li>
+                                <li>Отчет о просмотрах по загородным</li>
+                            </ul>
+                        </div>
+
+                        <!-- Тариф Премиум -->
+                        <div class="tariff-card">
+                            <div class="tariff-header">
+                                <div class="tariff-name">Премиум +</div>
+                                <div class="tariff-price">32 000 ₽<span class="tariff-period">/ месяц</span></div>
+                            </div>
+                            <ul class="tariff-features">
+                                <li>Все на плече «Бизнес»</li>
+                                <li>Размещение рассылки по базе пользователей</li>
+                                <li>Персональные предложения в главном чате</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn-secondary" onclick="switchTab('calendar')">Назад</button>
+                        <button type="button" class="btn-primary">Купить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <div id="notification-message"></div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
